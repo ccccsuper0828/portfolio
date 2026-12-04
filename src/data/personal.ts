@@ -31,8 +31,8 @@ export interface PersonalWork {
   posterSmJpg: string;
 }
 
-const COVERS_CDN = "https://portfolio-videos-1496687910.cos.ap-guangzhou.myqcloud.com";
-const onCdn = (p: string) => (p.startsWith("/images/") ? COVERS_CDN + p : p);
+/** 封面已切回本站自托管，不再拼外部 CDN 域名 */
+const onCdn = (p: string) => p;
 
 /**
  * 小图放在封面同目录的 sm/ 下：/images/covers/personal/jike.jpg

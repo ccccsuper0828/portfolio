@@ -280,6 +280,32 @@
       "tags": [
         "产品视频"
       ]
+    },
+    {
+      "id": "voyage",
+      "no": "17",
+      "title": "远航 · AIGC 意象短片",
+      "video": "/videos/17.VOYAGE.mp4",
+      "poster": "/images/covers/17.jpg",
+      "role": "AI 生成 / 剪辑合成",
+      "date": "2026.12",
+      "tags": [
+        "AIGC",
+        "品牌意象"
+      ]
+    },
+    {
+      "id": "cityfly",
+      "no": "18",
+      "title": "城市上空 · AIGC 航拍",
+      "video": "/videos/18.CITYFLY.mp4",
+      "poster": "/images/covers/18.jpg",
+      "role": "AI 生成 / 剪辑合成",
+      "date": "2026.12",
+      "tags": [
+        "AIGC",
+        "城市形象"
+      ]
     }
   ],
   "workflow": {

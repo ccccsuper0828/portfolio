@@ -33,13 +33,10 @@ export interface Work {
 }
 
 /**
- * 封面同样放腾讯云 COS：GitHub Pages 的国际线路拉一张 38KB 小图要 1~2 秒，
- * 16 张铺满旋风墙要二十多秒。路径结构保持不变（images/covers/...），只在前面拼域名。
- * 上传：node --env-file=.cos.env tools/upload-covers-cos.mjs
+ * 封面已全部切回本站自托管（public/images/covers/，含 sm/ 小图），
+ * 不再依赖外部 CDN；路径保持 /images/covers/... 原样使用。
  */
-const COVERS_CDN = "https://portfolio-videos-1496687910.cos.ap-guangzhou.myqcloud.com";
-
-const onCdn = (p: string) => (p.startsWith("/images/") ? COVERS_CDN + p : p);
+const onCdn = (p: string) => p;
 
 const withSmall = (w: Work): Work => ({
   ...w,
