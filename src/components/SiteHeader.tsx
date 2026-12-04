@@ -12,9 +12,10 @@ export default function SiteHeader() {
 
         <nav className="nav" aria-label="主导航">
           {site.nav.map((item) => (
-            <a key={item.href} href={item.href} className="nav__link">
+            /* 用 next/link 而非裸 <a>：项目站在 /portfolio/ 子路径下，Link 才会自动带上 basePath */
+            <Link key={item.href} href={item.href} className="nav__link">
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
       </div>

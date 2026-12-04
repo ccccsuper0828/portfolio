@@ -33,16 +33,21 @@ export interface Work {
 }
 
 /**
- * 封面已全部切回本站自托管（public/images/covers/，含 sm/ 小图），
- * 不再依赖外部 CDN；路径保持 /images/covers/... 原样使用。
+ * 封面已全部切回本站自托管（public/images/covers/，含 sm/ 小图）。
+ * 项目站挂在 /portfolio/ 子路径下（见 next.config.mjs 的 basePath）：
+ * next 只给 _next 资源与 next/link 自动补前缀，数据里的本地路径
+ * （/images、/videos）在这里统一补；绝对外链（COS 老视频）原样返回。
  */
-const onCdn = (p: string) => p;
+const BASE = "/portfolio";
+
+const withBase = (p: string) => (p.startsWith("/") ? `${BASE}${p}` : p);
 
 const withSmall = (w: Work): Work => ({
   ...w,
-  poster: onCdn(w.poster),
-  posterSm: onCdn(w.poster.replace("/images/covers/", "/images/covers/sm/").replace(/\.jpg$/i, ".webp")),
-  posterSmJpg: onCdn(w.poster.replace("/images/covers/", "/images/covers/sm/")),
+  video: withBase(w.video),
+  poster: withBase(w.poster),
+  posterSm: withBase(w.poster.replace("/images/covers/", "/images/covers/sm/").replace(/\.jpg$/i, ".webp")),
+  posterSmJpg: withBase(w.poster.replace("/images/covers/", "/images/covers/sm/")),
 });
 
 export const works: Work[] = (content.works as Work[]).map(withSmall);

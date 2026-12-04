@@ -31,8 +31,10 @@ export interface PersonalWork {
   posterSmJpg: string;
 }
 
-/** 封面已切回本站自托管，不再拼外部 CDN 域名 */
-const onCdn = (p: string) => p;
+/** 项目站子路径前缀，与 next.config.mjs 的 basePath 保持一致 */
+const BASE = "/portfolio";
+
+const withBase = (p: string) => (p.startsWith("/") ? `${BASE}${p}` : p);
 
 /**
  * 小图放在封面同目录的 sm/ 下：/images/covers/personal/jike.jpg
@@ -44,9 +46,10 @@ const smOf = (poster: string, ext: "jpg" | "webp") =>
 
 const base = (data.works as Omit<PersonalWork, "posterSm" | "posterSmJpg">[]).map((w) => ({
   ...w,
-  poster: onCdn(w.poster),
-  posterSm: onCdn(smOf(w.poster, "webp")),
-  posterSmJpg: onCdn(smOf(w.poster, "jpg")),
+  video: withBase(w.video),
+  poster: withBase(w.poster),
+  posterSm: withBase(smOf(w.poster, "webp")),
+  posterSmJpg: withBase(smOf(w.poster, "jpg")),
 })) as PersonalWork[];
 
 const ORDER: string[] = Array.isArray(order.order)
